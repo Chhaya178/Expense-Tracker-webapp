@@ -6,6 +6,8 @@
 ![Technologies](https://img.shields.io/badge/technologies-Thymeleaf_&_Bootstrap%20-purple.svg)
 
 # Expenses-Tracker-WebApp
+This project uses code from [mohamed0sawy/Expenses-Tracker-WebApp](https://github.com/mohamed0sawy/Expenses-Tracker-WebApp) under MIT License.
+
 ## Overview
 The Expenses Tracker App is a robust financial management solution developed using cutting-edge technologies such as Spring Boot, Spring Security, and MySQL. With user authentication and authorization features, users can securely sign up, sign in, and perform CRUD operations on their expenses. The app's intuitive interface, powered by Thymeleaf and Bootstrap, ensures a seamless user experience. The filtering functionality allows users to efficiently organize and analyze their financial data. Explore the power of streamlined expense tracking and financial control with this feature-rich application.<br> (Screenshots below for more illustration)
 
@@ -41,6 +43,12 @@ Build the project using your preferred IDE or with Maven:
 5. **Access the App:**
 Open your web browser and navigate to `http://localhost:8080`.
 
+6. **Created a Dockerfile and docker-compose.yml to containerize Expense-Tracker-app for easy deployment and development.
+
+     Dockerfile: Configured to use an OpenJDK base image, copy the application JAR file, set the working directory, and define the startup command to run the app.
+   
+     Docker Compose: Defined services for the Java application and its dependencies (e.g., database), specified environment variables, exposed ports, and set up a custom          network for inter-service communication.
+   
 ## ScreenShots
 ![Example Image](screenshots/1.png) <br>
 ![Example Image](screenshots/2-2.png) <br>
