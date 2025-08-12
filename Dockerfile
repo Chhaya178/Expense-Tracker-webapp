@@ -1,10 +1,10 @@
-#———stage1 - jar builder ————-
+# Stage -1 - jar builder
 
 # Maven image
 
-FROM maven:3.8.3-openjdk-17 AS builder 
+FROM maven:3.8.3-openjdk-17 AS builder
 
-# Set working directory
+# set working directory
 
 WORKDIR /app
 
@@ -12,9 +12,9 @@ WORKDIR /app
 
 COPY . /app
 
-# Build application and skip test cases
+# Build te application and skip test cases
 
-#EXPOSE 8080
+#Expose 8080
 
 RUN mvn clean install -DskipTests=true
 
@@ -24,19 +24,18 @@ RUN mvn clean install -DskipTests=true
 # Stage 2 - app build
 #--------------------------------------
 
-# Import small size java image
-
 FROM openjdk:17-alpine
 
-WORKDIR /app 
+WORKDIR /app
 
-# Copy build from stage 1 (builder)
+# copy the build from stage 1 (builder)
 
 COPY --from=builder /app/target/*.jar /app/target/expenseapp.jar
 
-# Expose application port 
+# Expose application port
 
 EXPOSE 8080
 
 # Start the application
+
 ENTRYPOINT ["java", "-jar", "/app/target/expenseapp.jar"]
